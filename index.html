@@ -40,7 +40,37 @@ header .row{flex-wrap:nowrap}.marca{min-width:0}.prox{margin-top:4px;padding-top
 .x{border:0;background:none;color:var(--m);padding:6px 10px}.campos{grid-column:2/-1;flex-wrap:wrap;min-width:0;display:flex;gap:8px;align-items:flex-end}.campos label{margin:0;font-size:11px;font-weight:600;color:var(--m)}.campos input{display:block;width:84px!important;margin-top:2px;padding:7px 9px}.campos strong{margin-left:auto;padding-bottom:8px;font-variant-numeric:tabular-nums}
 @media(max-width:360px){.campos input{width:72px!important}.item{gap:4px 8px}.total b{font-size:19px}}
 .chips+.chips{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}.chips+.chips button{font-size:12.5px;padding:8px}.row.chips:has([data-inclui]){display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}.chips [data-inclui]{padding:9px 0;font-size:12.5px}
+
+/* biblioteca e visual */
+body{font-size:14.5px}h3{font-size:13px;font-weight:700;margin:14px 0 6px}
+.ola{margin-bottom:12px}.ola h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--v)}.ola span::first-letter{text-transform:uppercase}
+.destaque{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:linear-gradient(135deg,#0f3d26,#1d7a4b);color:#fff;border:0;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 10px 28px #0f3d2638}
+.destaque span{min-width:0}.destaque small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;opacity:.75}.destaque b{display:block;font-size:17px;line-height:1.3;margin:2px 0}.destaque em{font-style:normal;font-size:12px;opacity:.85}
+.ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--sv);display:grid;place-items:center;font-size:24px;line-height:1}.ico.g{width:56px;height:56px;font-size:28px}.destaque .ico{background:#ffffff26}
+.abre{display:flex;gap:12px;align-items:center;flex:1;min-width:0;text-align:left;border:0;background:none;padding:0;border-radius:12px}.abre .nome{min-width:0}.abre b{display:block;line-height:1.35;font-weight:700}.abre .m{display:block;font-weight:500;margin:1px 0 3px}
+.slot-card>.abre{width:100%;margin:12px 0}.tres-b{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-bottom:8px}.tres-b button,.dois button{padding:9px 6px;font-size:12.5px}
+.quatro{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.dois{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quatro .chip{padding:9px 0}
+.chip{border-radius:99px;padding:7px 14px;font-size:12.5px;white-space:nowrap}.chip.on{background:var(--v);border-color:var(--v);color:#fff}
+.rolo{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.rolo::-webkit-scrollbar{display:none}.rolo .chip{flex:none}
+input[type=search]{width:100%;padding:13px 16px;border-radius:14px;margin-bottom:10px;box-shadow:var(--s)}.cab{margin-bottom:10px}.cab h2{font-size:20px;font-weight:800;color:var(--v)}
+.recs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-bottom:12px}
+.rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--c);border:1px solid var(--b);border-radius:16px;padding:12px;box-shadow:var(--s)}
+.fav{border:0;background:none;font-size:22px;padding:4px 6px;color:var(--m);align-self:flex-start}.fav.on{color:#e09b00}.esc{width:100%}
+.conta-rec{margin:4px 0 8px}.largo{width:100%;margin:10px 0 14px}.vazio{text-align:center;color:var(--m)}
+.tenho summary{padding:0}.nuvem{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;margin:10px 0}
+.linha{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--b);border-radius:0;background:none;padding:9px 0;font-weight:600;font-size:13px}.linha small{display:block;color:var(--m);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+.link{border:0;background:none;padding:0;text-align:left;color:var(--v2)}
+.topo{display:flex;gap:12px;align-items:center;margin-bottom:14px}.topo>div{flex:1;min-width:0}.topo h2{font-size:17px;line-height:1.3;margin:0}.topo .x{align-self:flex-start;font-size:18px}
+.kpis.tres{grid-template-columns:repeat(3,1fr)}.tres div{padding:9px}.tres b{font-size:17px}
+.passo{display:flex;gap:8px;align-items:center;font-size:12.5px}.passo button{width:34px;height:34px;padding:0;border-radius:99px;font-size:18px}
+ul.ing{list-style:none;padding:0}.ing li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--b);padding:7px 0;margin:0}.ing b{white-space:nowrap}
+ol.passos label{display:flex;gap:10px;font-weight:400;font-size:14px;margin:8px 0;align-items:flex-start}.passos input{width:20px!important;flex:none;margin:1px 0 0}.passos input:checked+span{text-decoration:line-through;opacity:.5}ol.passos{padding-left:18px}
+.poe{display:grid;grid-template-columns:auto auto 1fr;gap:6px;margin:14px 0 8px;align-items:center}.poe select{margin:0;width:auto;padding:9px 6px}.poe button{padding:10px 6px}.fim{justify-content:flex-start}
+@media(min-width:700px){.dois{grid-template-columns:repeat(3,1fr)}}
+.rec .tag{display:inline-block}dialog{background:var(--c);color:var(--t)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1512;--c:#17211c;--t:#e8f0ea;--m:#9db0a4;--b:#2a3830;--sv:#1f3428;--v:#2f8f5b;--v2:#259a60;--a:#3d3213;--s:none;color-scheme:dark}
+.kpis b,.ola h2,.cab h2{color:#7fd6a5}nav{background:#121b17f2}nav button.on{color:#7fd6a5}.aviso{background:#2a2410}.tag{color:#a8e6c2}.tag.F{color:#f6d77a}details summary,.slot,.link{color:#6fd09b}}
 </style></head><body>
-<header><div class="row"><div class="marca"><img src="icon-192.png" alt=""><div><h1>Dieta Econômica</h1><small>Cardápio da semana · Jacutinga (MG)</small></div></div><button data-tela="ajuda">Ajuda</button></div></header>
+<header><div class="row"><div class="marca"><img src="icon-192.png" alt=""><div><h1>Dieta Econômica</h1><small>Receitas e cardápio · Jacutinga (MG)</small></div></div><button data-tela="ajuda">Ajuda</button></div></header>
 <main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog>
-<script src="dados.js"></script><script src="app.js"></script></body></html>
+<script src="dados.js"></script><script src="receitas.js"></script><script src="app.js"></script></body></html>

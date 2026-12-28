@@ -1,3 +1,3 @@
 # Dieta Econômica
 
-Cardápio semanal barato com preços de Jacutinga (MG): receitas, lista de compras, login Google e backup.
+Receitas do dia a dia, cardápio semanal, lista de compras com preços de Jacutinga (MG), login Google e backup.
