@@ -23,8 +23,11 @@ ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}td:last-child,th:last-child{text-align:right}
 .tag{font-size:11px;border-radius:6px;padding:1px 6px;background:#dcfce7}.tag.E{background:var(--a)}.done{text-decoration:line-through;opacity:.5}
 input[type=number]{width:100px;text-align:right}input[type=checkbox]{width:20px;height:20px;accent-color:var(--v)}
+.graf{display:flex;gap:6px;align-items:flex-end;margin:6px 0}.graf button{flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;font-size:11px;min-width:0}.graf i{display:block;width:100%;max-width:38px;background:var(--v2);border-radius:6px 6px 0 0}
+header button{color:var(--t)}dialog{margin:auto;border:0;border-radius:16px;padding:16px;width:min(94vw,460px);max-height:90vh}dialog::backdrop{background:#0008}label{display:block;margin:8px 0}dialog input,textarea{width:100%;font:inherit;border:1px solid var(--b);border-radius:10px;padding:9px}
+.lin{display:flex;gap:6px;align-items:center;margin-bottom:6px}.lin select{margin:0;flex:1;min-width:0}.lin input{width:80px!important}
 @media(max-width:420px){.kpis{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<header><div><h1>Dieta Econômica</h1><small id="sub">Jacutinga (MG)</small></div></header>
-<main id="app"></main><nav id="nav"></nav>
+<header><div class="row"><div style="margin:0"><h1>Dieta Econômica</h1><small>Jacutinga (MG)</small></div><button data-tela="ajuda">Ajuda</button></div></header>
+<main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog>
 <script src="dados.js"></script><script src="app.js"></script></body></html>
