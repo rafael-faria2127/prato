@@ -1,0 +1,59 @@
+{
+ "verificado": "2026-12-28",
+ "itens": {
+  "arroz": {
+   "preco": 31.49,
+   "mercado": "Antonelli",
+   "data": "2026-12-21",
+   "tam": 5000
+  },
+  "frango": {
+   "preco": 8.99,
+   "mercado": "Antonelli",
+   "data": "2026-12-21",
+   "tam": 650
+  },
+  "peito": {
+   "preco": 24.9,
+   "mercado": "Antonelli",
+   "data": "2026-12-21",
+   "tam": 1000
+  },
+  "ovo": {
+   "preco": 8.99,
+   "mercado": "Antonelli",
+   "data": "2026-12-21",
+   "tam": 10
+  },
+  "leite": {
+   "preco": 5.69,
+   "mercado": "Antonelli",
+   "data": "2026-12-21",
+   "tam": 1000
+  },
+  "mussarela": {
+   "preco": 4.99,
+   "mercado": "Antonelli",
+   "data": "2026-12-21",
+   "tam": 100
+  },
+  "banana": {
+   "preco": 4.99,
+   "mercado": "Antonelli",
+   "data": "2026-12-21",
+   "tam": 650
+  },
+  "cebola": {
+   "preco": 6.99,
+   "mercado": "Antonelli",
+   "data": "2026-12-21",
+   "tam": 1000
+  },
+  "pepino": {
+   "preco": 4.99,
+   "mercado": "Antonelli",
+   "data": "2026-12-21",
+   "tam": 1000
+  }
+ }
+}

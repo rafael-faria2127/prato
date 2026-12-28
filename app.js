@@ -59,7 +59,7 @@ return`<div class="card"><h2>Preparo da semana: cerca de 1h30, duas vezes</h2><p
 <div class="grid">${bloco('Domingo → seg, ter, qua',S.semana.slice(0,3))}${bloco('Quarta → qui a dom',S.semana.slice(3))}
 <section class="card"><h2>Ordem na cozinha</h2><ol><li><b>0 min:</b> feijão (deixado de molho 8 h, água descartada) na pressão com água 3 dedos acima; 30 min após pegar pressão. Só abra depois de sair todo o vapor.</li><li><b>5 min:</b> frango na outra panela com sal, alho e cebola.</li><li><b>15 min:</b> arroz: refogue alho no óleo, junte o arroz e o dobro de água, fogo baixo e tampa por 18 min.</li><li><b>40 min:</b> tempere o feijão com alho refogado; desfie o frango.</li><li><b>55 min:</b> lave e corte os legumes.</li><li><b>70 min:</b> monte os potes, espere parar o vapor e guarde.</li></ol></section>
 <section class="card"><h2>Guardar com segurança</h2><ul><li>Geladeira em até 2 horas depois de pronto.</li><li>Na geladeira: até 3 dias. O que for para o 4º dia vai ao congelador.</li><li>Reaqueça até sair vapor. Salada vai em pote separado.</li></ul></section></div>`},
-precos(){return`<div class="card row"><span>Falta um ingrediente?</span><button class="pri" data-item="">+ Novo ingrediente</button></div><div class="card"><p>Só há preços de Jacutinga aqui. Os campos vazios aparecem primeiro: preencha com o que vir no mercado. O encarte do Antonelli valeu só em 21 e 22/12, e a página de ofertas do Serra Azul Jacutinga estava vazia em 28/12.</p></div>
+precos(){return`<div class="card row"><span>Falta um ingrediente?</span><button class="pri" data-item="">+ Novo ingrediente</button></div><div class="card"><p>Só há preços de Jacutinga aqui${verificado?' (ofertas verificadas em '+verificado+')':''}. Ofertas têm validade curta: confira a data de cada preço. Os campos vazios aparecem primeiro: preencha com o que vir no mercado. O encarte do Antonelli valeu só em 21 e 22/12, e a página de ofertas do Serra Azul Jacutinga estava vazia em 28/12.</p></div>
 <div class="card"><table><tr><th>Item</th><th>R$</th></tr>${Object.entries(ING).sort((a,b)=>(a[1][1]!=null)-(b[1][1]!=null)).map(([i,v])=>`<tr><td>${v[0]}<div>${fonte(i)}</div>${S.itens[i]?`<button data-item="${i}">Editar</button> <button data-tira="${i}">Excluir</button>`:''}</td><td><input type="number" step="0.01" min="0" inputmode="decimal" data-preco="${i}" value="${(S.precos[i]??v[1])?.toFixed(2)??''}" aria-label="${v[0]}"></td></tr>`).join('')}</table><button data-acao="precos">Restaurar preços originais</button></div>`},
 conta(){return`<div class="grid"><section class="card"><h2>Conta Google</h2>${window.contaHtml?contaHtml():'<p class="m">Carregando…</p>'}</section>
 <section class="card"><h2>Backup em arquivo</h2><div class="row"><button class="pri" data-acao="exportar">Baixar backup</button><button data-acao="importar">Restaurar backup</button></div><input type="file" id="arq" accept=".json" hidden></section>
@@ -110,5 +110,13 @@ else if(d.preco){const v=+el.value;v>0&&v!==ING[d.preco][1]?S.precos[d.preco]=v:
 else if(d.cfg)S[d.cfg]=d.cfg==='facul'?el.checked:+el.value>0?+el.value:150;
 else return;salva();render()});
 render();
+/* preços dos mercados de Jacutinga: relidos sempre que o app abre ou volta para a tela. Preço digitado pelo usuário continua valendo. */
+let verificado='';
+async function precosMercado(){if(!location.protocol.startsWith('http'))return;
+try{const j=await(await fetch('precos.json',{cache:'no-store'})).json();
+for(const[i,v]of Object.entries(j.itens)){if(!ING0[i]||!(+v.preco>0))continue;const k='j_'+i;FONTES[k]=txt(v.mercado,30)+' Jacutinga '+txt(v.data,10).split('-').reverse().slice(0,2).join('/');
+ING0[i][1]=+v.preco*(+v.tam>0?ING0[i][2]/v.tam:1);ING0[i][6]=k}
+verificado=txt(j.verificado,10).split('-').reverse().join('/');if(!$('#dlg').open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))render()}catch(e){}}
+precosMercado();document.addEventListener('visibilitychange',()=>{if(!document.hidden)precosMercado()});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 const sc=document.createElement('script');sc.src='nuvem.js';document.body.appendChild(sc);
