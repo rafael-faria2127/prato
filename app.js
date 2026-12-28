@@ -103,6 +103,8 @@ function apagaItem(id){const usa=Object.values(S.pratos).filter(p=>p.ing[id]);if
 const ABAS=[['hoje','Hoje'],['semana','Semana'],['compras','Compras'],['preparo','Preparo'],['precos','Preços'],['conta','Conta']];
 const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const ICONES={hoje:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',semana:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',compras:'M3 4h2l2.5 11h10l2-8H6M9 20h.01M17 20h.01',preparo:'M5 10h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM3 10h18M9 6V4M15 6V4',precos:'M4 4h8l8 8-8 8-8-8zM8.5 8.5h.01',conta:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6'};
+/* redesenha depois que o toque termina e devolve o foco ao campo que a pessoa escolheu */
+function redesenha(){setTimeout(()=>{const a=document.activeElement,k=a&&['qtd','preco','exq','exp','ok','exok'].find(n=>a.dataset&&a.dataset[n]!==undefined),v=k&&a.dataset[k];render();if(k)document.querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll:true})},0)}
 function render(){$('#app').innerHTML=telas[tela]();$('#nav').innerHTML=ABAS.map(([k,n])=>`<button class="${k===tela?'on':''}" data-tela="${k}">${ic(ICONES[k])}<span>${n}</span></button>`).join('')}
 
 const acoes={
@@ -126,7 +128,7 @@ else if(d.qtd)el.value!==''&&+el.value>=0?S.qtd[d.qtd]=+el.value:delete S.qtd[d.
 else if(d.exok||d.exq||d.exp){const x=S.extras.find(y=>y.id===(d.exok||d.exq||d.exp));if(x){if(d.exok)x.ok=el.checked;else x[d.exq?'q':'p']=Math.max(0,+el.value||0)}}
 else if(d.preco){const v=+el.value;v>0&&v!==ING[d.preco][1]?S.precos[d.preco]=v:delete S.precos[d.preco]}
 else if(d.cfg)S[d.cfg]=d.cfg==='facul'?el.checked:+el.value>0?+el.value:150;
-else return;salva();render()});
+else return;salva();redesenha()});
 render();
 /* preços dos mercados de Jacutinga: relidos sempre que o app abre ou volta para a tela. Preço digitado pelo usuário continua valendo. */
 let verificado='';
