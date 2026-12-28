@@ -3,31 +3,38 @@
 <title>Dieta Econômica Jacutinga</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
 <style>
 @font-face{font-family:M;src:url(montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--v:#14532d;--v2:#16a34a;--bg:#f2f6f0;--c:#fff;--t:#10231a;--m:#52665a;--b:#d7e3d6;--a:#fde68a}
-*{box-sizing:border-box;margin:0}body{font:15px/1.5 M,system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:84px}
-header{background:var(--v);color:#fff;padding:16px}header div,main{max-width:980px;margin:auto}header h1{font-size:19px}header small{opacity:.85}
-main{padding:14px}h2{font-size:17px;margin:6px 0 10px}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--c);border-top:1px solid var(--b);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
-nav button{flex:1;max-width:160px;border:0;background:none;padding:12px 2px;font-size:12px;color:var(--m);border-radius:0;border-top:3px solid transparent}
-nav button.on{color:var(--v);border-color:var(--v2);font-weight:700}
-button,select,input{font:inherit;color:inherit;border:1px solid var(--b);border-radius:10px;background:var(--c);padding:9px 12px;max-width:100%}
-button{cursor:pointer;font-weight:600}.pri{background:var(--v);color:#fff;border-color:var(--v)}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
-.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px;margin-bottom:12px}.grid .card{margin:0}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.kpis div{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:8px;text-align:center}
-.kpis b{display:block;font-size:17px;color:var(--v)}.kpis span{font-size:11px;color:var(--m)}
-.days{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.days button{flex:1;min-width:48px}.days .on{background:var(--v);color:#fff}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.m{color:var(--m);font-size:13px}
-select{width:100%;margin:6px 0;font-weight:600}details summary{cursor:pointer;color:var(--v);font-weight:700;margin-top:6px}
-ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}td:last-child,th:last-child{text-align:right}
-.tag{font-size:11px;border-radius:6px;padding:1px 6px;background:#dcfce7}.tag.E{background:var(--a)}.done{text-decoration:line-through;opacity:.5}
-input[type=number]{width:100px;text-align:right}input[type=checkbox]{width:20px;height:20px;accent-color:var(--v)}
-.graf{display:flex;gap:6px;align-items:flex-end;margin:6px 0}.graf button{flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;font-size:11px;min-width:0}.graf i{display:block;width:100%;max-width:38px;background:var(--v2);border-radius:6px 6px 0 0}
-header button{color:var(--t)}dialog{margin:auto;border:0;border-radius:16px;padding:16px;width:min(94vw,460px);max-height:90vh}dialog::backdrop{background:#0008}label{display:block;margin:8px 0}dialog input,textarea{width:100%;font:inherit;border:1px solid var(--b);border-radius:10px;padding:9px}
-.lin{display:flex;gap:6px;align-items:center;margin-bottom:6px}.lin select{margin:0;flex:1;min-width:0}.lin input{width:80px!important}
-@media(max-width:420px){.kpis{grid-template-columns:repeat(2,1fr)}}
+:root{--v:#0f3d26;--v2:#17804a;--sv:#e8f4ec;--bg:#f5f7f5;--c:#fff;--t:#14221b;--m:#5b6b62;--b:#e3e9e5;--a:#fef3c7;--s:0 1px 2px #0f3d260d,0 4px 16px #0f3d260a}
+*{box-sizing:border-box;margin:0}body{font:14px/1.55 M,system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:92px;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,#0f3d26,#17613d);color:#fff;padding:18px 16px}header>div{max-width:1040px;margin:auto}.marca{display:flex;gap:12px;align-items:center}.marca img{width:40px;height:40px;border-radius:12px;box-shadow:0 0 0 1px #fff3}
+header h1{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25}header small{opacity:.8;font-size:12px}header button{background:#ffffff1f;border-color:#ffffff40;color:#fff;padding:7px 14px;font-size:13px}
+main{max-width:1072px;margin:auto;padding:16px}h2{font-size:15px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}.row>h2{margin:0}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--b);border-radius:10px;background:var(--c);padding:9px 14px;max-width:100%}
+button{cursor:pointer;font-weight:600;transition:background .15s,border-color .15s}button:hover{border-color:var(--v2)}.pri{background:var(--v2);color:#fff;border-color:var(--v2)}.pri:hover{background:var(--v)}
+:focus-visible{outline:2px solid var(--v2);outline-offset:2px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--s)}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));align-items:start}.grid .card{margin:0}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.m{color:var(--m);font-size:12.5px}p+.row,p+button{margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.kpis div{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:12px;box-shadow:var(--s)}
+.kpis b{display:block;font-size:20px;font-weight:800;color:var(--v);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpis span{font-size:11.5px;color:var(--m)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:4px 0 14px}.days button{padding:9px 0;font-size:13px}.days .on{background:var(--v);border-color:var(--v);color:#fff}
+.slot{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--v2);margin:0}
+select{width:100%;margin:10px 0;font-weight:600;background:var(--sv);border-color:transparent;padding:11px 12px;text-overflow:ellipsis}
+details summary{cursor:pointer;color:var(--v2);font-weight:600;padding:4px 0}details[open] summary{margin-bottom:6px}details .row{justify-content:flex-start;margin-top:8px}
+.novo{border:0;background:none;color:var(--m);padding:6px 0 0;font-size:12.5px}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:5px 0}li::marker{color:var(--v2);font-weight:700}
+table{width:100%;border-collapse:collapse}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--m);font-weight:600}td,th{padding:10px 6px;border-bottom:1px solid var(--b);text-align:left;vertical-align:middle}tr:last-child td{border:0}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td button{padding:5px 10px;font-size:12px}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 8px;background:var(--sv);color:var(--v)}.tag.F{background:var(--a);color:#854d0e}.done{opacity:.45;text-decoration:line-through}
+input[type=number]{width:104px;text-align:right}input[type=checkbox]{width:20px;height:20px;accent-color:var(--v2)}
+.graf{display:flex;gap:8px;align-items:flex-end;margin:4px 0 12px}.graf button{flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--m);min-width:0}.graf small{font-weight:700;color:var(--t)}.graf i{display:block;width:100%;max-width:34px;background:linear-gradient(#2a9d62,#17613d);border-radius:8px 8px 3px 3px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;backdrop-filter:blur(10px);border-top:1px solid var(--b);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:2}
+nav button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:4px 0;font-size:11px;color:var(--m)}nav svg{width:44px;height:28px;padding:4px 12px;border-radius:99px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--v);font-weight:700}nav .on svg{background:var(--sv)}
+dialog{margin:auto;border:0;border-radius:18px;padding:20px;width:min(94vw,460px);max-height:90vh;box-shadow:0 20px 60px #0005}dialog::backdrop{background:#0b1f1499}label{display:block;margin:10px 0;font-weight:600;font-size:13px}dialog input,textarea{width:100%;font-weight:400;margin-top:4px}label.row input{margin:0}
+.lin{display:flex;gap:6px;align-items:center;margin-bottom:6px}.lin select{margin:0;flex:1;min-width:0}.lin input{width:82px!important;margin:0!important}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
+header .row{flex-wrap:nowrap}.marca{min-width:0}.prox{margin-top:4px;padding-top:12px;border-top:1px solid var(--b);flex-wrap:nowrap}.prox button{white-space:nowrap}
+@media(max-width:520px){td,th{padding:10px 3px}th{font-size:10px;letter-spacing:.02em}header small{font-size:11px}}
 </style></head><body>
-<header><div class="row"><div style="margin:0"><h1>Dieta Econômica</h1><small>Jacutinga (MG)</small></div><button data-tela="ajuda">Ajuda</button></div></header>
+<header><div class="row"><div class="marca"><img src="icon-192.png" alt=""><div><h1>Dieta Econômica</h1><small>Cardápio da semana · Jacutinga (MG)</small></div></div><button data-tela="ajuda">Ajuda</button></div></header>
 <main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog>
 <script src="dados.js"></script><script src="app.js"></script></body></html>
