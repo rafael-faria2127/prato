@@ -5,55 +5,64 @@
    "preco": 31.49,
    "mercado": "Antonelli",
    "data": "2026-12-21",
-   "tam": 5000
+   "tam": 5000,
+   "ate": "2026-12-22"
   },
   "frango": {
    "preco": 8.99,
    "mercado": "Antonelli",
    "data": "2026-12-21",
-   "tam": 650
+   "tam": 650,
+   "ate": "2026-12-22"
   },
   "peito": {
    "preco": 24.9,
    "mercado": "Antonelli",
    "data": "2026-12-21",
-   "tam": 1000
+   "tam": 1000,
+   "ate": "2026-12-22"
   },
   "ovo": {
    "preco": 8.99,
    "mercado": "Antonelli",
    "data": "2026-12-21",
-   "tam": 10
+   "tam": 10,
+   "ate": "2026-12-22"
   },
   "leite": {
    "preco": 5.69,
    "mercado": "Antonelli",
    "data": "2026-12-21",
-   "tam": 1000
+   "tam": 1000,
+   "ate": "2026-12-22"
   },
   "mussarela": {
    "preco": 4.99,
    "mercado": "Antonelli",
    "data": "2026-12-21",
-   "tam": 100
+   "tam": 100,
+   "ate": "2026-12-22"
   },
   "banana": {
    "preco": 4.99,
    "mercado": "Antonelli",
    "data": "2026-12-21",
-   "tam": 650
+   "tam": 650,
+   "ate": "2026-12-22"
   },
   "cebola": {
    "preco": 6.99,
    "mercado": "Antonelli",
    "data": "2026-12-21",
-   "tam": 1000
+   "tam": 1000,
+   "ate": "2026-12-22"
   },
   "pepino": {
    "preco": 4.99,
    "mercado": "Antonelli",
    "data": "2026-12-21",
-   "tam": 1000
+   "tam": 1000,
+   "ate": "2026-12-22"
   }
  }
 }

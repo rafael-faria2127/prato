@@ -9,19 +9,26 @@ if(Object.keys(ing).length)pratos[k]={id:k,s:v.s,n:txt(v.n),min:Math.max(1,+v.mi
 return{itens,pratos}};
 const aplica=({itens,pratos})=>{for(const k in ING)if(!ING0[k])delete ING[k];for(const k in R)if(!R0[k])delete R[k];
 for(const[k,v]of Object.entries(itens))ING[k]=[v.n,v.preco,v.tam,v.u,v.kcal,v.prot,'M','Meus itens'];Object.assign(R,pratos)};
-const novo=()=>({t:0,semana:PADRAO.map(d=>[...d]),precos:{},casa:{},ok:{},porcao:1,facul:false,meta:150,itens:{},pratos:{}});
+const novo=()=>({t:0,semana:PADRAO.map(d=>[...d]),precos:{},casa:{},ok:{},porcao:1,facul:false,meta:150,itens:{},pratos:{},qtd:{},extras:[]});
 const valido=o=>{if(!o||!Array.isArray(o.semana)||o.semana.length!==7)return false;const p=meus(o).pratos;return o.semana.every(d=>Array.isArray(d)&&d.length===4&&d.every((id,i)=>(R0[id]||p[id])?.s===SLOT_IDS[i]))};
 /* só aceita campos conhecidos e com o tipo certo (backup de arquivo ou nuvem) */
 const limpa=o=>{const n=novo();if(!valido(o)){aplica(n);return n}Object.assign(n,meus(o));aplica(n);n.semana=o.semana.map(d=>[...d]);n.t=+o.t||0;n.facul=!!o.facul;n.porcao=[.85,1,1.15].includes(o.porcao)?o.porcao:1;n.meta=+o.meta>0?+o.meta:150;
-for(const i in ING){const v=+(o.precos||{})[i];if(v>0)n.precos[i]=v;if((o.casa||{})[i])n.casa[i]=1;if((o.ok||{})[i])n.ok[i]=1}return n};
+for(const i in ING){const v=+(o.precos||{})[i];if(v>0)n.precos[i]=v;if((o.casa||{})[i])n.casa[i]=1;if((o.ok||{})[i])n.ok[i]=1;const q=(o.qtd||{})[i];if(q!=null&&+q>=0)n.qtd[i]=+q}
+for(const x of Array.isArray(o.extras)?o.extras:[])if(x&&/^e\w+$/.test(x.id)&&txt(x.n))n.extras.push({id:x.id,n:txt(x.n),q:+x.q>=0?+x.q:1,p:+x.p>=0?+x.p:0,ok:!!x.ok});return n};
 let S;try{S=limpa(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=novo()}
-let tela='hoje',dia=(new Date().getDay()+6)%7;
+let tela='compras',dia=(new Date().getDay()+6)%7;
 const $=s=>document.querySelector(s),money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),num=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
 const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const salva=()=>{S.t=Date.now();guarda();window.enviar&&enviar()};
 const custoR=id=>custo(S.precos,id)*S.porcao;
 const somaDia=d=>d.reduce((a,id)=>{const n=nutri(id,S.porcao);return{c:a.c+custoR(id),k:a.k+n[0],p:a.p+n[1],min:a.min+R[id].min}},{c:0,k:0,p:0,min:0});
-const lista=()=>compras(S.semana,S.precos,S.casa).map(x=>{const f=S.porcao,emb=x.solto?x.emb*f:Math.ceil(x.q*f/ING[x.i][2]-1e-9);return{...x,q:x.q*f,uso:x.uso*f,emb,caixa:S.casa[x.i]?0:emb*(S.precos[x.i]??ING[x.i][1]??0)}});
+const lista=()=>compras(S.semana,S.precos,{}).map(x=>{const f=S.porcao,sug=x.solto?Math.ceil(x.emb*f*20-1e-9)/20:Math.ceil(x.q*f/ING[x.i][2]-1e-9),emb=S.qtd[x.i]??sug,preco=S.precos[x.i]??ING[x.i][1];return{...x,q:x.q*f,uso:x.uso*f,sug,emb,preco,semPreco:preco==null,caixa:S.casa[x.i]?0:emb*(preco??0)}});
+/* ofertas ainda válidas, por mercado */
+let OFERTAS=[],ultima='';
+const hoje=()=>new Date().toLocaleDateString('sv');
+const ofertas=()=>{const at=OFERTAS.filter(o=>o.ate>=hoje());
+if(!at.length)return`<section class="card"><h2>Ofertas nos mercados</h2><p class="m">Nenhuma oferta válida hoje nos preços verificados.${ultima?' Última: '+ultima+'.':''}</p></section>`;
+return`<section class="card aviso"><h2>🔔 Ofertas válidas agora</h2>${[...new Set(at.map(o=>o.mercado))].map(m=>`<p><b>${m}</b></p><ul>${at.filter(o=>o.mercado===m).map(o=>`<li>${ING[o.i][0].split(' (')[0]}: <b>${money(o.preco)}</b> até ${o.ate.split('-').reverse().slice(0,2).join('/')}${S.precos[o.i]>o.preco?' · abaixo do seu preço':''}</li>`).join('')}</ul>`).join('')}</section>`};
 const soma=(l,k)=>l.reduce((s,x)=>s+x[k],0);
 const semPreco=ids=>falta(S.precos,ids);
 const custoTxt=id=>{const n=semPreco([id]).length;return n?`${money(custoR(id))} + ${n} sem preço`:money(custoR(id))};
@@ -48,11 +55,17 @@ return`<div class="card"><div class="row"><h2>Semana: ${money(uso)}${sp?' (parci
 <div class="row"><button class="pri" data-acao="barato">Montar a mais barata</button><button data-acao="padrao">Voltar ao cardápio variado</button></div><p class="m">"Mais barata" alterna entre as 2 opções de menor preço de cada refeição, para não repetir o mesmo prato todo dia.</p></div>
 <div class="card"><h2>Custo por dia (R$)</h2>${grafico()}</div>
 <div class="card"><table><tr><th>Dia</th><th>Cardápio</th><th>Custo</th></tr>${S.semana.map((d,i)=>`<tr><td><button data-ir="${i}">${DIAS[i]}</button></td><td class="m">${d.map(id=>R[id].n).join(' · ')}</td><td>${money(t[i].c)}</td></tr>`).join('')}</table></div>`},
-compras(){const l=lista(),setores=[...new Set(l.map(x=>x.setor))];
-return`<div class="kpis" style="grid-template-columns:1fr 1fr"><div><b>${money(soma(l,'caixa'))}</b><span>no caixa${l.some(x=>x.semPreco&&!S.precos[x.i])?' (parcial)':''}</span></div><div><b>${money(soma(l,'uso'))}</b><span>o que a semana consome</span></div></div>
-<p class="m">A primeira compra sai mais cara porque sobra arroz, óleo, café etc. para as semanas seguintes. Marque "tenho" para tirar da conta.</p>
-<div class="row" style="margin:10px 0"><button class="pri" data-acao="zap">Enviar lista no WhatsApp</button><button data-acao="limpar">Desmarcar tudo</button></div>
-<div class="grid">${setores.map(s=>`<section class="card"><h2>${s}</h2><table><tr><th>Peguei</th><th>Item</th><th>Tenho</th><th>Valor</th></tr>${l.filter(x=>x.setor===s).map(x=>`<tr class="${S.ok[x.i]||S.casa[x.i]?'done':''}"><td><input type="checkbox" data-ok="${x.i}" ${S.ok[x.i]?'checked':''} aria-label="Peguei"></td><td>${x.n}<div class="m">usa ${qtd(x.i,x.q)}${x.solto?'':` · comprar ${x.emb} emb.`}</div></td><td><input type="checkbox" data-casa="${x.i}" ${S.casa[x.i]?'checked':''} aria-label="Já tenho em casa"></td><td>${x.semPreco&&!S.precos[x.i]?'sem preço':money(x.caixa)}</td></tr>`).join('')}</table></section>`).join('')}</div>`},
+compras(){const l=lista(),dentro=l.filter(x=>!S.casa[x.i]),ex=S.extras,
+total=soma(dentro,'caixa')+ex.reduce((s,x)=>s+x.q*x.p,0),carrinho=soma(dentro.filter(x=>S.ok[x.i]),'caixa')+ex.filter(x=>x.ok).reduce((s,x)=>s+x.q*x.p,0),
+feitos=dentro.filter(x=>S.ok[x.i]).length+ex.filter(x=>x.ok).length,n=dentro.length+ex.length,sp=dentro.filter(x=>x.semPreco).length,fora=l.filter(x=>S.casa[x.i]);
+const num_=(attr,v,rot,passo)=>`<label>${rot}<input type="number" min="0" step="${passo}" inputmode="decimal" ${attr} value="${v??''}" placeholder="—"></label>`;
+const item=(marca,nome,sub,campos,valor,feito,tirar)=>`<div class="item ${feito?'feito':''}">${marca}<div class="nome"><b>${nome}</b><span class="m">${sub}</span></div><button class="x" ${tirar} aria-label="Tirar da lista">✕</button><div class="campos">${campos}<strong>${valor}</strong></div></div>`;
+return`<div class="total"><div><span>Total da lista${sp?' (parcial)':''}</span><b>${money(total)}</b></div><div><span>No carrinho · ${feitos} de ${n}</span><b>${money(carrinho)}</b></div><i style="width:${n?feitos/n*100:0}%"></i></div>
+${ofertas()}<h2>Lista sugerida para a semana</h2><p class="m">Marque o que pegar. Altere quantidade e preço como vir na prateleira.${sp?` Faltam ${sp} preços.`:''}</p>
+<div class="row acoes"><button class="pri" data-item-extra="1">+ Adicionar item</button><button data-acao="zap">WhatsApp</button><button data-acao="limpar">Refazer sugestão</button></div>
+<div class="grid">${[...new Set(dentro.map(x=>x.setor))].map(s=>`<section class="card"><h2>${s}</h2>${dentro.filter(x=>x.setor===s).map(x=>item(`<input type="checkbox" data-ok="${x.i}" ${S.ok[x.i]?'checked':''} aria-label="Peguei ${x.n}">`,x.n,`a semana usa ${qtd(x.i,x.q)}`,num_(`data-qtd="${x.i}"`,x.emb,x.solto?'kg':'qtd','any')+num_(`data-preco="${x.i}"`,x.preco?.toFixed(2),x.solto?'R$/kg':'R$ cada','0.01'),x.semPreco?'—':money(x.caixa),S.ok[x.i],`data-fora="${x.i}"`)).join('')}</section>`).join('')}
+${ex.length?`<section class="card"><h2>Adicionados por você</h2>${ex.map(x=>item(`<input type="checkbox" data-exok="${x.id}" ${x.ok?'checked':''} aria-label="Peguei ${x.n}">`,x.n,'item extra',num_(`data-exq="${x.id}"`,x.q,'qtd','any')+num_(`data-exp="${x.id}"`,x.p.toFixed(2),'R$ cada','0.01'),money(x.q*x.p),x.ok,`data-exfora="${x.id}"`)).join('')}</section>`:''}</div>
+${fora.length?`<section class="card"><h2>Fora da lista (já tenho)</h2><div class="row chips">${fora.map(x=>`<button data-volta="${x.i}">+ ${x.n.split(' (')[0]}</button>`).join('')}</div></section>`:''}`},
 preparo(){const bloco=(nome,dias)=>{const t=compras(dias,{}),q=i=>(t.find(x=>x.i===i)?.q||0)*S.porcao,f=q('frango')+q('peito');
 return`<section class="card"><h2>${nome}</h2><ul>${q('feijao')?`<li>Feijão cru: <b>${qtd('feijao',q('feijao'))}</b></li>`:''}${q('arroz')?`<li>Arroz cru: <b>${qtd('arroz',q('arroz'))}</b></li>`:''}${f?`<li>Frango da semana nesse bloco: <b>${qtd('frango',f)}</b></li>`:''}</ul></section>`};
 return`<div class="card"><h2>Preparo da semana: cerca de 1h30, duas vezes</h2><p>Domingo (para seg–qua) e quarta à noite (para qui–dom). Nas férias, ou depois das 17h.</p></div>
@@ -66,7 +79,7 @@ conta(){return`<div class="grid"><section class="card"><h2>Conta Google</h2>${wi
 <section class="card"><h2>Ajustes</h2><label>Tamanho das porções<select data-cfg="porcao">${[[.85,'Menor'],[1,'Padrão'],[1.15,'Maior']].map(([v,n])=>`<option value="${v}" ${S.porcao===v?'selected':''}>${n}</option>`).join('')}</select></label>
 <label class="row">Meta de gasto na semana (R$)<input type="number" min="1" data-cfg="meta" value="${S.meta}"></label><label class="row" style="margin-top:10px">Modo faculdade (a partir de fevereiro)<input type="checkbox" data-cfg="facul" ${S.facul?'checked':''}></label></section>
 <section class="card"><h2>Sobre os números</h2><p class="m">Calorias e proteínas são estimativas e o cardápio não substitui um nutricionista. Se tiver alergia, problema de saúde ou o peso mudar sem você querer, procure um.</p></section></div>`}};
-telas.ajuda=()=>`<div class="card"><h2>Como usar</h2><ol><li><b>Hoje:</b> escolha o dia e troque o prato de cada refeição. Abra "Ingredientes e modo de fazer" para cozinhar.</li><li><b>+ Meu prato:</b> crie sua receita, ou use "Copiar e editar" em um prato pronto.</li><li><b>Preços:</b> corrija o que viu no mercado e cadastre ingredientes novos.</li><li><b>Semana:</b> veja o gasto por dia e monte a opção mais barata (com todos os preços preenchidos).</li><li><b>Compras:</b> marque o que já tem em casa e envie a lista no WhatsApp.</li><li><b>Preparo:</b> quanto cozinhar no domingo e na quarta.</li><li><b>Conta:</b> entre com o Google para usar no celular e no PC, baixe backups e ajuste porções.</li></ol><p><b>Instalar no celular:</b> no Chrome, toque nos três pontos e em "Adicionar à tela inicial".</p></div>`;
+telas.ajuda=()=>`<div class="card"><h2>Como usar</h2><ol><li><b>Hoje:</b> escolha o dia e troque o prato de cada refeição. Abra "Ingredientes e modo de fazer" para cozinhar.</li><li><b>+ Meu prato:</b> crie sua receita, ou use "Copiar e editar" em um prato pronto.</li><li><b>Preços:</b> corrija o que viu no mercado e cadastre ingredientes novos.</li><li><b>Semana:</b> veja o gasto por dia e monte a opção mais barata (com todos os preços preenchidos).</li><li><b>Compras:</b> é a primeira tela. Marque o que pegar, ajuste quantidade e preço, use ✕ no que já tem e veja as ofertas válidas.</li><li><b>Preparo:</b> quanto cozinhar no domingo e na quarta.</li><li><b>Conta:</b> entre com o Google para usar no celular e no PC, baixe backups e ajuste porções.</li></ol><p><b>Instalar no celular:</b> no Chrome, toque nos três pontos e em "Adicionar à tela inicial".</p></div>`;
 /* cadastro de ingredientes e pratos */
 const dlg=()=>$('#dlg'),novoId=l=>l+Date.now().toString(36);
 const campo=(n,r,v,a='')=>`<label>${r}<input name="${n}" value="${v??''}" ${a}></label>`;
@@ -95,19 +108,22 @@ function render(){$('#app').innerHTML=telas[tela]();$('#nav').innerHTML=ABAS.map
 const acoes={
 barato(){const sp=semPreco(Object.keys(R));if(sp.length)return alert('Para comparar de verdade, preencha primeiro estes preços na aba Preços:\n'+sp.map(i=>ING[i][0].split(' (')[0]).join(', '));S.semana=DIAS.map((_,d)=>SLOTS.map(([s])=>{const o=Object.keys(R).filter(k=>R[k].s===s).sort((a,b)=>custoR(a)-custoR(b));return o[d%2]}));salva()},
 padrao(){S.semana=PADRAO.map(d=>[...d]);salva()},
-limpar(){S.ok={};salva()},
+limpar(){if(!confirm('Voltar à lista sugerida? As marcações e quantidades alteradas serão apagadas.'))return;S.ok={};S.casa={};S.qtd={};S.extras.forEach(x=>x.ok=false);salva()},
 precos(){if(confirm('Apagar os preços que você digitou?')){S.precos={};salva()}},
-zap(){const l=lista().filter(x=>!S.casa[x.i]&&!S.ok[x.i]);open('https://wa.me/?text='+encodeURIComponent('Lista da semana\n'+l.map(x=>'• '+x.n.split(' (')[0]+': '+(x.solto?qtd(x.i,x.q):x.emb+' emb.')).join('\n')+'\n'+(l.some(x=>x.semPreco&&!S.precos[x.i])?'Total parcial: ':'Total previsto: ')+money(soma(l,'caixa'))),'_blank')},
+zap(){const l=lista().filter(x=>!S.casa[x.i]&&!S.ok[x.i]),ex=S.extras.filter(x=>!x.ok);open('https://wa.me/?text='+encodeURIComponent('Lista da semana\n'+l.map(x=>'• '+x.n.split(' (')[0]+': '+num(x.emb)+(x.solto?' kg':' un')).concat(ex.map(x=>'• '+x.n+': '+num(x.q))).join('\n')+'\nTotal'+(l.some(x=>x.semPreco)?' parcial':'')+': '+money(soma(l,'caixa')+ex.reduce((s,x)=>s+x.q*x.p,0))),'_blank')},
 exportar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='backup-dieta-'+new Date().toLocaleDateString('sv')+'.json';a.click()},
 importar(){$('#arq').click()}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.itemExtra){const n=txt(prompt('Nome do item:'));if(n){S.extras.push({id:novoId('e'),n,q:1,p:0,ok:false});salva();render()}return}
+if(d.fora){S.casa[d.fora]=1;salva();render();return}if(d.volta){delete S.casa[d.volta];salva();render();return}if(d.exfora){S.extras=S.extras.filter(x=>x.id!==d.exfora);salva();render();return}
 if(d.item!==undefined)return formItem(d.item);if(d.novo)return formPrato('',d.novo);if(d.prato)return formPrato(d.prato,'',S.pratos[d.prato]);if(d.copia){const x=R[d.copia];return formPrato('','',{...x,n:x.n+' (meu)'})}
 if(d.apaga)apagaPrato(d.apaga);else if(d.tira)apagaItem(d.tira);else if(d.tela){tela=d.tela;scrollTo(0,0)}else if(d.dia)dia=+d.dia;else if(d.ir){dia=+d.ir;tela='hoje'}else if(d.acao)acoes[d.acao]?.();else return;if(d.acao!=='importar')render()});
 document.addEventListener('change',e=>{const el=e.target,d=el.dataset;if(el.closest('dialog'))return;
 if(el.id==='arq'){const f=el.files[0];if(f)f.text().then(t=>{const o=JSON.parse(t);if(!valido(o))throw 0;S=limpa(o);salva();render();alert('Backup restaurado.')}).catch(()=>alert('Esse arquivo não é um backup válido.'));return}
 if(d.slot)S.semana[dia][+d.slot]=el.value;
 else if(d.ok)el.checked?S.ok[d.ok]=1:delete S.ok[d.ok];
-else if(d.casa)el.checked?S.casa[d.casa]=1:delete S.casa[d.casa];
+else if(d.qtd)el.value!==''&&+el.value>=0?S.qtd[d.qtd]=+el.value:delete S.qtd[d.qtd];
+else if(d.exok||d.exq||d.exp){const x=S.extras.find(y=>y.id===(d.exok||d.exq||d.exp));if(x){if(d.exok)x.ok=el.checked;else x[d.exq?'q':'p']=Math.max(0,+el.value||0)}}
 else if(d.preco){const v=+el.value;v>0&&v!==ING[d.preco][1]?S.precos[d.preco]=v:delete S.precos[d.preco]}
 else if(d.cfg)S[d.cfg]=d.cfg==='facul'?el.checked:+el.value>0?+el.value:150;
 else return;salva();render()});
@@ -116,7 +132,7 @@ render();
 let verificado='';
 async function precosMercado(){if(!location.protocol.startsWith('http'))return;
 try{const j=await(await fetch('precos.json',{cache:'no-store'})).json();
-for(const[i,v]of Object.entries(j.itens)){if(!ING0[i]||!(+v.preco>0))continue;const k='j_'+i;FONTES[k]=txt(v.mercado,30)+' Jacutinga '+txt(v.data,10).split('-').reverse().slice(0,2).join('/');
+OFERTAS=[];for(const[i,v]of Object.entries(j.itens)){if(!ING0[i]||!(+v.preco>0))continue;const ate=txt(v.ate,10);OFERTAS.push({i,preco:+v.preco,mercado:txt(v.mercado,30),ate});ultima=txt(v.mercado,30)+', '+ate.split('-').reverse().slice(0,2).join('/');const k='j_'+i;FONTES[k]=txt(v.mercado,30)+' Jacutinga '+txt(v.data,10).split('-').reverse().slice(0,2).join('/');
 ING0[i][1]=+v.preco*(+v.tam>0?ING0[i][2]/v.tam:1);ING0[i][6]=k}
 verificado=txt(j.verificado,10).split('-').reverse().join('/');if(!$('#dlg').open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))render()}catch(e){}}
 precosMercado();document.addEventListener('visibilitychange',()=>{if(!document.hidden)precosMercado()});

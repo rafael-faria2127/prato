@@ -34,6 +34,10 @@ dialog{margin:auto;border:0;border-radius:18px;padding:20px;width:min(94vw,460px
 @media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
 header .row{flex-wrap:nowrap}.marca{min-width:0}.prox{margin-top:4px;padding-top:12px;border-top:1px solid var(--b);flex-wrap:nowrap}.prox button{white-space:nowrap}
 @media(max-width:520px){td,th{padding:10px 3px}th{font-size:10px;letter-spacing:.02em}header small{font-size:11px}}
+.total{position:sticky;top:8px;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--v);color:#fff;border-radius:16px;padding:14px 16px 18px;margin-bottom:14px;overflow:hidden;box-shadow:0 8px 24px #0f3d2640}.total span{font-size:11.5px;opacity:.8;display:block}.total b{font-size:22px;font-variant-numeric:tabular-nums}.total i{position:absolute;left:0;bottom:0;height:5px;background:#4ade80}
+.acoes{justify-content:flex-start;margin:10px 0 14px}.aviso{border-color:#f59e0b;background:#fffbeb}.chips{justify-content:flex-start}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--b)}.item input[type=checkbox]{width:26px;height:26px}.nome span{display:block}.feito .nome b{text-decoration:line-through;opacity:.5}
+.x{border:0;background:none;color:var(--m);padding:6px 10px}.campos{grid-column:2/-1;display:flex;gap:8px;align-items:flex-end}.campos label{margin:0;font-size:11px;font-weight:600;color:var(--m)}.campos input{display:block;width:84px!important;margin-top:2px;padding:7px 9px}.campos strong{margin-left:auto;padding-bottom:8px;font-variant-numeric:tabular-nums}
 </style></head><body>
 <header><div class="row"><div class="marca"><img src="icon-192.png" alt=""><div><h1>Dieta Econômica</h1><small>Cardápio da semana · Jacutinga (MG)</small></div></div><button data-tela="ajuda">Ajuda</button></div></header>
 <main id="app"></main><nav id="nav"></nav><dialog id="dlg"></dialog>
