@@ -29,7 +29,17 @@ tomate:['Tomate (kg)',null,1000,'g',15,1.1,'-','Hortifruti'],
 cenoura:['Cenoura (kg)',null,1000,'g',34,1.3,'-','Hortifruti'],
 batata:['Batata (kg)',null,1000,'g',64,1.8,'-','Hortifruti'],
 repolho:['Repolho (kg)',null,1000,'g',17,.9,'-','Hortifruti'],
-couve:['Couve (maço 300 g)',null,300,'g',27,2.9,'-','Hortifruti']};
+couve:['Couve (maço 300 g)',null,300,'g',27,2.9,'-','Hortifruti'],
+presunto:['Presunto Seara (100 g)',2.89,100,'g',100,17,'A','Frios e laticínios'],
+requeijao:['Requeijão (bisnaga 400 g)',23.99,400,'g',257,10,'A','Frios e laticínios'],
+maionese:['Maionese Hellmann\'s (500 g)',10.99,500,'g',300,1,'A','Mercearia'],
+trigo:['Farinha de trigo (1 kg)',null,1000,'g',360,10,'-','Mercearia'],
+farofa:['Farinha de mandioca (500 g)',null,500,'g',360,1.5,'-','Mercearia'],
+moida:['Carne moída (kg)',null,1000,'g',212,19,'-','Açougue'],
+linguica:['Linguiça (kg)',null,1000,'g',230,16,'-','Açougue'],
+batatadoce:['Batata-doce (kg)',null,1000,'g',118,1.3,'-','Hortifruti'],
+mandioca:['Mandioca (kg)',null,1000,'g',151,1.1,'-','Hortifruti'],
+abobrinha:['Abobrinha (kg)',null,1000,'g',19,1.1,'-','Hortifruti']};
 
 const SLOTS=[['cafe','Café da manhã'],['almoco','Almoço (marmita)'],['lanche','Lanche da tarde'],['jantar','Jantar']];
 /* r(slot, id, nome, minutos, {ingrediente:quantidade por porção}, passos) */
@@ -58,6 +68,61 @@ r('jantar','j3','Risoto simples de frango',20,{arroz:75,frango:100,cenoura:60,mo
 r('jantar','j4','Macarrão com sardinha',20,{macarrao:80,sardinha:60,molho:70,cebola:30,oleo:5,sal:2},['Cozinhe o macarrão.','Refogue a cebola, junte o molho e a sardinha amassada.','Misture e sirva.']);
 r('jantar','j5','Omelete de batata com arroz',20,{ovo:3,batata:120,arroz:60,cebola:30,tomate:50,oleo:8,sal:3},['Cozinhe a batata em cubos pequenos por 10 minutos.','Bata os ovos com sal e cebola e junte a batata.','Cozinhe em frigideira tampada em fogo baixo, 4 minutos de cada lado.','Sirva com arroz e tomate.']);
 
+/* opções extras: refeição|nome|minutos|ingredientes|passos... */
+r('cafe','ce1',"Pão com ovo frito e café com leite",10,{"pao": 80, "ovo": 2, "leite": 200, "cafe": 8, "oleo": 4, "sal": 1},["Frite os ovos até a gema firmar.", "Sirva no pão com café com leite."]);
+r('cafe','ce2',"Vitamina de banana com aveia",5,{"leite": 300, "banana": 120, "aveia": 40, "acucar": 8},["Bata tudo no liquidificador por 1 minuto."]);
+r('cafe','ce3',"Banana com aveia e amendoim",3,{"banana": 200, "aveia": 40, "amendoim": 30, "leite": 200},["Corte a banana, cubra com aveia e amendoim.", "Tome o leite junto."]);
+r('cafe','ce4',"Pão na chapa com queijo",8,{"pao": 100, "mussarela": 40, "leite": 200, "cafe": 8},["Abra o pão, ponha o queijo e doure na frigideira em fogo baixo."]);
+r('cafe','ce5',"Misto quente",8,{"pao": 80, "presunto": 40, "mussarela": 30, "leite": 200},["Monte o pão com presunto e queijo.", "Aqueça tampado até derreter."]);
+r('cafe','ce6',"Ovos cozidos, pão e banana",12,{"ovo": 3, "pao": 60, "banana": 100, "sal": 1},["Ferva os ovos por 10 minutos.", "Esfrie, descasque e sirva com pão e banana."]);
+r('cafe','ce7',"Mingau de fubá",12,{"fuba": 50, "leite": 350, "acucar": 15, "ovo": 1},["Dissolva o fubá no leite frio.", "Cozinhe mexendo por 8 minutos.", "Coma com o ovo cozido à parte."]);
+r('cafe','ce8',"Crepioca de aveia",10,{"ovo": 2, "aveia": 40, "mussarela": 30, "oleo": 3, "sal": 1},["Bata os ovos com a aveia e o sal.", "Despeje na frigideira untada, vire e recheie com queijo."]);
+r('cafe','ce9',"Panqueca salgada de presunto",15,{"ovo": 2, "trigo": 50, "leite": 150, "presunto": 40, "oleo": 4, "sal": 1},["Bata ovo, trigo, leite e sal.", "Faça discos na frigideira.", "Recheie com presunto e enrole."]);
+r('cafe','ce10',"Pão com requeijão e leite",3,{"pao": 100, "requeijao": 30, "leite": 300, "cafe": 8},["Passe o requeijão no pão e sirva com café com leite."]);
+r('cafe','ce11',"Batata-doce com ovos",20,{"batatadoce": 200, "ovo": 3, "oleo": 4, "sal": 1},["Cozinhe a batata-doce em rodelas por 15 minutos.", "Mexa os ovos e sirva junto."]);
+r('cafe','ce12',"Aveia de geladeira (preparo na véspera)",5,{"aveia": 60, "leite": 250, "banana": 100, "amendoim": 20},["Misture aveia e leite num pote.", "Deixe na geladeira de um dia para o outro.", "Coma com banana e amendoim."]);
+r('cafe','ce13',"Bolo de caneca de banana",7,{"ovo": 2, "aveia": 40, "banana": 100, "leite": 200},["Amasse a banana com ovos e aveia numa caneca grande.", "Micro-ondas por 3 minutos, até firmar.", "Sirva com o leite."]);
+r('almoco','ao1',"Arroz, feijão, carne moída e abobrinha",30,{"arroz": 90, "feijao": 60, "moida": 130, "abobrinha": 120, "cebola": 40, "oleo": 6, "sal": 4},["Refogue a cebola e a carne até não haver parte rosada.", "Junte a abobrinha em cubos e cozinhe 8 minutos.", "Sirva com arroz e feijão."]);
+r('almoco','ao2',"Arroz, feijão, linguiça e couve",25,{"arroz": 90, "feijao": 60, "linguica": 110, "couve": 80, "cebola": 30, "oleo": 4, "sal": 3},["Cozinhe a linguiça com um pouco de água até secar e dourar, bem cozida por dentro.", "Refogue a couve.", "Monte o prato."]);
+r('almoco','ao3',"Frango ao molho com batata",35,{"arroz": 80, "coxa": 200, "batata": 150, "molho": 80, "cebola": 30, "oleo": 6, "sal": 4},["Doure o frango.", "Junte molho, cebola e água e cozinhe 20 minutos.", "Acrescente a batata e cozinhe até o frango soltar do osso."]);
+r('almoco','ao4',"Strogonoff simples de frango",25,{"arroz": 90, "peito": 150, "molho": 80, "requeijao": 30, "cebola": 40, "oleo": 6, "sal": 3},["Doure o frango em cubos até ficar branco por dentro.", "Junte cebola e molho.", "Desligue e misture o requeijão."]);
+r('almoco','ao5',"Baião de dois",30,{"arroz": 80, "feijao": 60, "linguica": 70, "mussarela": 30, "cebola": 40, "oleo": 6, "sal": 4},["Doure a linguiça até cozinhar por completo.", "Junte o arroz cru, o feijão cozido com caldo e água.", "Cozinhe 18 minutos e cubra com queijo."]);
+r('almoco','ao6',"Feijão tropeiro com ovo",20,{"feijao": 70, "farofa": 40, "linguica": 60, "ovo": 2, "couve": 60, "cebola": 30, "oleo": 6, "sal": 3, "arroz": 50},["Frite a linguiça picada até cozinhar.", "Junte cebola, ovos e couve.", "Misture o feijão escorrido e a farinha. Sirva com arroz."]);
+r('almoco','ao7',"Macarrão à bolonhesa",30,{"macarrao": 110, "moida": 120, "molho": 120, "cebola": 40, "oleo": 5, "sal": 4},["Refogue a cebola e a carne até não haver parte rosada.", "Junte o molho e cozinhe 10 minutos.", "Misture ao macarrão cozido."]);
+r('almoco','ao8',"Macarrão de forno com presunto e queijo",35,{"macarrao": 100, "presunto": 60, "mussarela": 50, "molho": 120, "sal": 2},["Cozinhe o macarrão.", "Monte em camadas com molho, presunto e queijo.", "Leve ao forno por 15 minutos."]);
+r('almoco','ao9',"Pernil com mandioca",45,{"arroz": 70, "pernil": 150, "mandioca": 150, "cebola": 40, "oleo": 6, "sal": 4},["Cozinhe a mandioca na pressão por 15 minutos.", "Doure o pernil com cebola e cozinhe tampado 25 minutos, até bem cozido."]);
+r('almoco','ao10',"Vaca atolada de frango",40,{"coxa": 220, "mandioca": 200, "molho": 60, "cebola": 40, "oleo": 6, "sal": 4, "arroz": 60},["Doure o frango.", "Junte mandioca, molho e água.", "Cozinhe na pressão 20 minutos."]);
+r('almoco','ao11',"Arroz de forno com frango",25,{"arroz": 90, "frango": 120, "cenoura": 50, "molho": 60, "mussarela": 40, "sal": 3},["Misture arroz pronto, frango desfiado, cenoura e molho.", "Cubra com queijo e leve ao forno 10 minutos."]);
+r('almoco','ao12',"Galinhada de panela",40,{"arroz": 100, "frango": 170, "cenoura": 50, "cebola": 40, "oleo": 8, "sal": 4},["Doure o frango.", "Junte arroz, cenoura e o dobro de água.", "Cozinhe tampado até o arroz secar e o frango soltar do osso."]);
+r('almoco','ao13',"Omelete de forno com legumes",30,{"ovo": 3, "abobrinha": 80, "tomate": 60, "cebola": 30, "mussarela": 30, "arroz": 70, "feijao": 50, "sal": 3},["Bata os ovos com os legumes picados.", "Asse em forma untada por 20 minutos.", "Sirva com arroz e feijão."]);
+r('almoco','ao14',"Almôndega ao molho",35,{"arroz": 80, "feijao": 50, "moida": 130, "trigo": 15, "ovo": 1, "molho": 100, "cebola": 30, "sal": 4},["Misture carne, trigo, ovo e sal e faça bolinhas.", "Cozinhe no molho tampado 20 minutos, até sem parte rosada."]);
+r('almoco','ao15',"Salada de macarrão com sardinha (marmita fria)",20,{"macarrao": 100, "sardinha": 70, "tomate": 80, "cenoura": 50, "maionese": 25, "sal": 2},["Cozinhe o macarrão e esfrie.", "Misture tudo e mantenha gelado."]);
+r('lanche','le1',"Banana amassada com aveia",3,{"banana": 200, "aveia": 30, "amendoim": 15},["Amasse e misture tudo."]);
+r('lanche','le2',"Pão com presunto e queijo (frio)",3,{"pao": 80, "presunto": 40, "mussarela": 30},["Monte e embrulhe."]);
+r('lanche','le3',"Pão com patê de sardinha",8,{"pao": 80, "sardinha": 40, "maionese": 15, "cenoura": 20},["Amasse a sardinha com maionese e cenoura ralada.", "Recheie o pão e mantenha gelado."]);
+r('lanche','le4',"Ovos cozidos e banana",12,{"ovo": 2, "banana": 200, "sal": 1},["Ferva os ovos 10 minutos.", "Leve na casca, em pote gelado."]);
+r('lanche','le5',"Amendoim com banana",2,{"amendoim": 40, "banana": 150},["Leve num pote o amendoim e a banana inteira."]);
+r('lanche','le6',"Pão com requeijão e banana",3,{"pao": 80, "requeijao": 25, "banana": 120},["Passe o requeijão no pão e leve a banana."]);
+r('lanche','le7',"Batata-doce cozida com frango",20,{"batatadoce": 150, "frango": 80, "sal": 1},["Cozinhe a batata-doce 15 minutos.", "Sirva com frango desfiado do preparo."]);
+r('lanche','le8',"Bolinho de banana e aveia (assado)",30,{"banana": 120, "aveia": 40, "ovo": 1, "acucar": 5},["Misture tudo.", "Asse colheradas por 20 minutos.", "Faça para 3 dias de uma vez."]);
+r('lanche','le9',"Vitamina de banana simples",4,{"leite": 350, "banana": 150, "acucar": 5},["Bata no liquidificador e leve gelada."]);
+r('lanche','le10',"Sanduíche de ovo com maionese",15,{"pao": 80, "ovo": 2, "maionese": 15, "sal": 1},["Cozinhe os ovos 10 minutos e amasse com a maionese.", "Recheie o pão e mantenha gelado."]);
+r('lanche','le11',"Panqueca fria com requeijão",15,{"ovo": 1, "trigo": 40, "leite": 100, "requeijao": 30, "oleo": 3},["Faça discos na frigideira.", "Recheie com requeijão e enrole."]);
+r('lanche','le12',"Cuscuz com queijo",15,{"fuba": 70, "mussarela": 40, "sal": 1},["Hidrate o fubá e cozinhe no vapor 10 minutos.", "Sirva com queijo."]);
+r('jantar','jr1',"Arroz, feijão, carne moída",25,{"arroz": 70, "feijao": 50, "moida": 110, "tomate": 60, "cebola": 30, "oleo": 5, "sal": 3},["Refogue a carne com cebola até não haver parte rosada.", "Sirva com arroz, feijão e tomate."]);
+r('jantar','jr2',"Caldo de feijão com linguiça",20,{"feijao": 70, "linguica": 60, "cebola": 30, "sal": 3, "pao": 50},["Bata o feijão cozido com o caldo.", "Ferva com a linguiça já frita.", "Sirva com pão."]);
+r('jantar','jr3',"Canja de frango",35,{"arroz": 60, "frango": 150, "cenoura": 60, "batata": 80, "cebola": 30, "sal": 4},["Cozinhe o frango com cebola 20 minutos e desfie.", "Junte arroz e legumes e cozinhe mais 15 minutos."]);
+r('jantar','jr4',"Sopa de mandioca com carne moída",35,{"mandioca": 180, "moida": 90, "cebola": 30, "oleo": 5, "sal": 4},["Cozinhe a mandioca e bata metade.", "Refogue a carne até bem cozida e junte ao caldo."]);
+r('jantar','jr5',"Angu com carne moída e couve",25,{"fuba": 80, "moida": 110, "couve": 60, "cebola": 30, "oleo": 6, "sal": 4},["Cozinhe o fubá em água mexendo 15 minutos.", "Refogue a carne até bem cozida e a couve."]);
+r('jantar','jr6',"Macarrão alho e óleo com ovo",15,{"macarrao": 100, "ovo": 2, "oleo": 10, "sal": 3, "tomate": 60},["Cozinhe o macarrão.", "Doure o alho no óleo e misture.", "Sirva com ovos fritos."]);
+r('jantar','jr7',"Arroz carreteiro de linguiça",30,{"arroz": 90, "linguica": 80, "cebola": 40, "tomate": 50, "oleo": 5, "sal": 3},["Doure a linguiça até cozinhar.", "Junte arroz, tomate e água e cozinhe 18 minutos."]);
+r('jantar','jr8',"Frango com batata-doce",30,{"peito": 150, "batatadoce": 200, "repolho": 60, "oleo": 6, "sal": 3},["Cozinhe a batata-doce.", "Grelhe o frango até ficar branco por dentro.", "Sirva com repolho."]);
+r('jantar','jr9',"Escondidinho de frango",40,{"batata": 250, "frango": 120, "leite": 60, "mussarela": 30, "cebola": 30, "sal": 4},["Cozinhe e amasse a batata com o leite.", "Cubra o frango refogado com o purê e o queijo.", "Forno por 10 minutos."]);
+r('jantar','jr10',"Panqueca de carne",30,{"trigo": 60, "ovo": 1, "leite": 150, "moida": 100, "molho": 70, "oleo": 5, "sal": 3},["Faça os discos.", "Recheie com a carne bem cozida.", "Cubra com molho e aqueça."]);
+r('jantar','jr11',"Pão com carne moída",20,{"pao": 100, "moida": 100, "molho": 60, "cebola": 30, "sal": 2},["Refogue a carne até bem cozida.", "Junte o molho e recheie o pão."]);
+r('jantar','jr12',"Salada completa de ovo e batata",20,{"ovo": 3, "batata": 200, "tomate": 80, "pepino": 80, "maionese": 20, "sal": 2},["Cozinhe batata e ovos.", "Esfrie, pique e misture tudo. Mantenha gelado."]);
+r('jantar','jr13',"Abobrinha refogada, ovo e arroz",15,{"arroz": 80, "abobrinha": 150, "ovo": 2, "cebola": 30, "oleo": 6, "sal": 3},["Refogue a abobrinha com cebola.", "Frite os ovos e sirva com arroz."]);
+r('jantar','jr14',"Sopa de macarrão com ovo",15,{"macarrao": 60, "ovo": 2, "cenoura": 60, "cebola": 30, "sal": 3},["Ferva água com cenoura e cebola.", "Junte o macarrão e, no fim, os ovos mexendo."]);
 /* semana padrão: barata e variada */
 const PADRAO=[['c2','a1','l1','j2'],['c1','a1','l2','j1'],['c2','a3','l1','j3'],['c1','a3','l2','j1'],['c3','a2','l3','j5'],['c2','a4','l1','j1'],['c1','a5','l2','j4']];
 
