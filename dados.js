@@ -130,7 +130,10 @@ const PADRAO=[['c2','a1','l1','j2'],['c1','a1','l2','j1'],['c2','a3','l1','j3'],
 const unit=(p,id)=>(p[id]??ING[id][1]??0)/ING[id][2];
 const falta=(p,ids)=>[...new Set(ids.flatMap(id=>Object.keys(R[id].ing)))].filter(i=>(p[i]??ING[i][1])==null);
 const custo=(p,id)=>Object.entries(R[id].ing).reduce((s,[i,q])=>s+unit(p,i)*q,0);
-const nutri=(id,f=1)=>Object.entries(R[id].ing).reduce((a,[i,q])=>{const k=ING[i][3]==='un'?q:q/100;a[0]+=ING[i][4]*k*f;a[1]+=ING[i][5]*k*f;return a},[0,0]);
+/* carboidrato,gordura por 100 g/ml (ou por unidade) */
+const MACRO={};'arroz:79,.6;feijao:61,1.3;macarrao:77,2;oleo:0,90;acucar:99,0;cafe:0,0;aveia:67,8.5;fuba:79,1.9;molho:8,.9;sardinha:0,12;amendoim:19,54;sal:0,0;frango:0,11;peito:0,2;coxa:0,10;pernil:0,12;ovo:.4,4.8;leite:4.7,3.3;mussarela:3,25;pao:59,3;banana:26,.1;cebola:9,.1;pepino:2,0;tomate:3,.2;cenoura:8,.2;batata:15,0;repolho:4,.1;couve:4,.5;presunto:1.4,3.5;requeijao:2.4,23;maionese:8,30;trigo:75,1.4;farofa:88,.3;moida:0,15;linguica:1,18;batatadoce:28,.1;mandioca:36,.3;abobrinha:4,.1;lentilha:62,1;grao:61,6;atum:0,3;milho:17,2.4;ervilha:13,.4;tapioca:59,0;rosca:72,1.5;polvilho:87,0;granola:66,13;pasta:20,50;cacau:60,8;coco:6,60;pipoca:70,4;fermento:43,0;cremeleite:4,20;iogurte:6,1.5;manteiga:0,82;parmesao:2,34;ricota:4,8;salsicha:6,21;forma:50,3.7;integral:50,3.7;tilapia:0,1.7;bife:0,6;acem:0,11;costelinha:0,23;bacon:0,55;maca:14,0;laranja:12,.1;mamao:10,.1;melancia:8,0;limao:11,.1;abacate:6,8.4;alface:1.7,.2;brocolis:4,.3;couveflor:4.5,.2;abobora:6,.7;chuchu:4,0;beterraba:9,.1;berinjela:6,.1;pimentao:5,.2;inhame:23,.2;vagem:7,.2;quiabo:6,.3;espinafre:4,.2;cheiro:6,.6'.split(';').forEach(x=>{const[k,v]=x.split(':');MACRO[k]=v.split(',').map(Number)});
+/* [kcal, proteína, carboidrato, gordura] de uma porção; pratos livres já trazem o total pronto */
+const nutri=(id,f=1)=>R[id].macro?[...R[id].macro]:Object.entries(R[id].ing).reduce((a,[i,q])=>{const k=ING[i][3]==='un'?q:q/100,m=MACRO[i]||[0,0];a[0]+=ING[i][4]*k*f;a[1]+=ING[i][5]*k*f;a[2]+=m[0]*k*f;a[3]+=m[1]*k*f;return a},[0,0,0,0]);
 const compras=(semana,p,casa={})=>{const t={};semana.flat().forEach(id=>{for(const[i,q]of Object.entries(R[id].ing))t[i]=(t[i]||0)+q});
 return Object.entries(t).map(([i,q])=>{const[n,,tam,u,,,,setor]=ING[i];
  /* itens de balcão são comprados por peso; o resto, em embalagem fechada */
