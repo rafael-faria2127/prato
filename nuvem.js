@@ -4,7 +4,9 @@ let app=null,user=null,msg='',timer,unsub;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const doc=()=>app.firestore().collection('usuarios').doc(user.uid).collection('partes').doc('dieta');
 const pinta=()=>{if(tela==='conta')render()};
-window.contaHtml=()=>user?`<p>${esc(user.email||'')}<br><span class="m">${msg||'Sincronizando…'}</span></p><button data-acao="sair">Sair</button>`:`<p class="m">Entre para salvar na nuvem e usar no celular e no PC.${msg?'<br>'+msg:''}</p><button class="pri" data-acao="entrar">Entrar com Google</button>`;
+/* ajuda quando a conta Google não aparece (comum em app instalado pelo Samsung Internet) */
+function ajudaLogin(){return /Android/.test(navigator.userAgent)?'<details style="margin-top:10px;font-size:14px;text-align:left"><summary>Sua conta Google não aparece?</summary><p>1. Abra o Chrome, entre em gmail.com e ative a sua conta do celular.</p><p>2. Abra este app no Chrome e toque em Entrar com Google.</p><p>3. Se funcionar, instale o app pelo Chrome.</p><p><a style="color:inherit;text-decoration:underline" href="intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a></p></details>':''}
+window.contaHtml=()=>user?`<p>${esc(user.email||'')}<br><span class="m">${msg||'Sincronizando…'}</span></p><button data-acao="sair">Sair</button>`:`<p class="m">Entre para salvar na nuvem e usar no celular e no PC.${msg?'<br>'+msg:''}</p><button class="pri" data-acao="entrar">Entrar com Google</button>${ajudaLogin()}`;
 const gravar=()=>doc().set({json:JSON.stringify(S),t:S.t}).then(()=>{msg='Salvo na nuvem às '+new Date().toLocaleTimeString('pt-BR').slice(0,5);pinta()}).catch(e=>{msg=e.code==='permission-denied'?'A nuvem recusou o acesso.':'Sem conexão; envia depois.';pinta()});
 let pronto=false;/* só envia depois de ler o que já está na nuvem */
 window.enviar=()=>{clearTimeout(timer);if(user&&pronto)timer=setTimeout(gravar,1200)};
@@ -12,7 +14,7 @@ function ouvir(){unsub=doc().onSnapshot({includeMetadataChanges:true},d=>{if(d.m
 const r=d.exists?d.data():null,primeira=!pronto;pronto=true;
 if(r&&r.t>S.t){try{const o=JSON.parse(r.json);if(valido(o)){localStorage.setItem(KEY+'_anterior',JSON.stringify(S));S=limpa(o);guarda();msg='Dados recebidos da nuvem.';if(!$('#dlg').open&&!/INPUT|SELECT/.test(document.activeElement?.tagName||''))render()}}catch(e){}}
 else if(!r||S.t>r.t){if(primeira||S.t)gravar()}else{msg='Tudo sincronizado.';pinta()}},()=>{msg='A nuvem recusou o acesso.';pinta()})}
-acoes.entrar=()=>{if(!app)return alert('Sem conexão com o login. Verifique a internet e reabra o app.');app.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{if(!/popup-closed|cancelled-popup/.test(e.code))alert('Não foi possível entrar ('+e.code+').')})};
+acoes.entrar=()=>{if(!app)return alert('Sem conexão com o login. Verifique a internet e reabra o app.');app.auth().signInWithPopup((()=>{const g=new firebase.auth.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});return g})()).catch(e=>{if(!/popup-closed|cancelled-popup/.test(e.code))alert('Não foi possível entrar ('+e.code+').')})};
 acoes.sair=()=>app.auth().signOut();
 const carrega=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 (async()=>{if(!location.protocol.startsWith('http')){msg='O login só funciona no app publicado na internet.';return pinta()}
