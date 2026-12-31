@@ -12,8 +12,8 @@ let pronto=false;/* só envia depois de ler o que já está na nuvem */
 window.enviar=()=>{clearTimeout(timer);if(user&&pronto)timer=setTimeout(gravar,1200)};
 function ouvir(){unsub=doc().onSnapshot({includeMetadataChanges:true},d=>{if(d.metadata.fromCache||d.metadata.hasPendingWrites)return;
 const r=d.exists?d.data():null,primeira=!pronto;pronto=true;
-if(r&&r.t>S.t){try{const o=JSON.parse(r.json);if(valido(o)){localStorage.setItem(KEY+'_anterior',JSON.stringify(S));S=limpa(o);guarda();msg='Dados recebidos da nuvem.';if(!$('#dlg').open&&!/INPUT|SELECT/.test(document.activeElement?.tagName||''))render()}}catch(e){}}
-else if(!r||S.t>r.t){if(primeira||S.t)gravar()}else{msg='Tudo sincronizado.';pinta()}},()=>{msg='A nuvem recusou o acesso.';pinta()})}
+if(r&&r.t>S.t){try{const o=JSON.parse(r.json);if(valido(o)){localStorage.setItem(KEY+'_anterior',JSON.stringify(S));const meu=S;S=limpa(o);S.diarioX=[...new Set([...meu.diarioX,...S.diarioX])].slice(-500);S.diario=juntaDiario(meu.diario,S.diario,S.diarioX);guarda();if(JSON.stringify(S.diario)!==JSON.stringify(o.diario||{}))gravar();msg='Dados recebidos da nuvem.';if(!$('#dlg').open&&!/INPUT|SELECT/.test(document.activeElement?.tagName||''))render()}}catch(e){}}
+else if(!r||S.t>r.t){if(r)try{const o=JSON.parse(r.json),x=[...new Set([...S.diarioX,...(o.diarioX||[])])].slice(-500),j=juntaDiario(S.diario,o.diario,x);if(JSON.stringify(j)!==JSON.stringify(S.diario)){S.diarioX=x;S.diario=j;S.t=Date.now();guarda()}}catch(e){}if(primeira||S.t)gravar()}else{msg='Tudo sincronizado.';pinta()}},()=>{msg='A nuvem recusou o acesso.';pinta()})}
 acoes.entrar=()=>{if(!app)return alert('Sem conexão com o login. Verifique a internet e reabra o app.');app.auth().signInWithPopup((()=>{const g=new firebase.auth.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});return g})()).catch(e=>{if(!/popup-closed|cancelled-popup/.test(e.code))alert('Não foi possível entrar ('+e.code+').')})};
 acoes.sair=()=>app.auth().signOut();
 const carrega=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
