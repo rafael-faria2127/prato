@@ -261,13 +261,13 @@ s=s.replace(/\b(um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|doze|
 s=s.replace(/\bmeio 1 /g,'0.5 ').replace(/(\d)\s*(kg|gr|gramas|grama|g|ml|litros|litro|l)\b/g,'$1 $2');
 s=s.replace(/\bcolher(es)?\s+(de\s+)?cha\b/g,'cc').replace(/\bcolher(es)?\s+(de\s+)?(sopa|sobremesa)\b/g,'cs');
 /* ovos preparados: "2 ovos em um omelete", "omelete de 2 ovos", "3 ovos fritos" */
-s=s.replace(/(\d[\d.]*)\s+ovos?\s+(?:em\s+|no\s+|num\s+|como\s+|de\s+)?(?:1\s+)?omelete?s?\b/g,'$1 omelete').replace(/\bomeletes?\s+(?:de|com)\s+(\d[\d.]*)\s+ovos?\b/g,'$1 omelete').replace(/(^|[^\d.\s])\s+omelete\b/g,'$1 2 omelete').replace(/^\s*omelete\b/,' 2 omelete');
+s=s.replace(/(\d[\d.]*)\s+ovos?\s+(?:em\s+|no\s+|num\s+|como\s+|de\s+)?(?:1\s+)?omelete?s?\b/g,'$1 omelete').replace(/\bomeletes?\s+(?:de|com)\s+(\d[\d.]*)\s+ovos?\b/g,'$1 omelete').replace(/(^|[^\d.\s])\s+omelete\b(?!\s+(?:de|com)\s+(?:queijo|presunto|legumes|frango|carne|atum|espinafre|calabresa|bacon))/g,'$1 2 omelete').replace(/^\s*omelete\b(?!\s+(?:de|com)\s+(?:queijo|presunto|legumes|frango|carne|atum|espinafre|calabresa|bacon))/,' 2 omelete');
 s=s.replace(/[():!?]/g,' , ')
  .replace(/\bnao\s+(comi|tomei|bebi|teve|tinha|jantei|almocei)\b.*?(?=,|\bso\b|\bmas\b|$)/g,' , ')
  .replace(/\bpulei\s+(o\s+|a\s+)?(cafe( da manha| da tarde)?|almoco|janta|jantar|lanche)\b/g,' , ')
  .replace(/\b(cafe|lanche) da (manha|tarde)\b|\b(no|pro) (cafe(?! (com|preto|puro|sem))|lanche)\b|\b(no|pro|ao) (almoco|jantar)\b|\bna janta\b/g,' , ')
  .replace(/\b(bolacha|biscoito)s? (de )?agua e sal\b/g,'biscoito')
- .replace(/\b(bolo|sorvete|pastel|pipoca|coxinha|pizza)\s+(de\s+)?(cenoura|chocolate|carne|frango|queijo|calabresa|morango|doce|fuba|milho)\b/g,'$1')
+ .replace(/\b(bolo|sorvete|pastel|pipoca|coxinha|pizza)\s+(de\s+)?(cenoura|chocolate|carne|frango|queijo|calabresa|morango|doce|fuba|milho)\b/g,(m,a)=>BANCO&&BANCO.formas.has(m)?m:a)
  .replace(/\bsalada\s+(de|com)\s+(?=alface|tomate|pepino|cenoura|beterraba|repolho)/g,'')
  .replace(/\bvitamina de mamao\b/g,'1 leite , 1 mamao').replace(/\bsalada sem tomate\b/g,'alface')
  .replace(/\b(sopa|caldo) de legumes( com carne)?\b/g,'$1')
@@ -279,7 +279,7 @@ function interpretar(texto){const itens=[],sobras=[];let uant=null;
 for(const seg of preparar(texto).split(/\s(?:,|e|mais)\s/)){let resto=' '+seg.replace(/\s+/g,' ').trim()+' ';const achados=[];
 for(const[ap,id]of APELIDOS){let i;while((i=resto.indexOf(' '+ap+' '))>=0){achados.push({id,i:i+1,f:i+1+ap.length});resto=resto.slice(0,i+1)+'#'.repeat(ap.length)+resto.slice(i+1+ap.length)}}
 achados.sort((a,b)=>a.i-b.i);
-let ini=0;const posposto=achados.length&&!/\d/.test(resto.slice(0,achados[0].i));
+const antesSeg=itens.length;let ini=0;const posposto=achados.length&&!/\d/.test(resto.slice(0,achados[0].i));
 /* trecho só com medida: vale para o último alimento */
 const so=!achados.length&&resto.match(/^\s*(\d[\d.]*)\s*([a-z]+)\s*$/);if(so&&UNID[so[2]]&&itens.length){const x=itens[itens.length-1];x.splice(0,2,...montar(x[0],+so[1],UNID[so[2]])[0]);continue}
 achados.forEach((a,n)=>{const antes=resto.slice(ini,a.i);let q=null,u=null;
@@ -292,9 +292,16 @@ if(pp&&UNID[pp[2]]){q=+pp[1];u=UNID[pp[2]];ini=a.f+pp[0].length}
 else 
 if(t&&!['g','kg','ml','l'].includes(u)&&(t[1]||n===achados.length-1)&&!/^\s*de\s+#/.test(depois.slice(t[0].length)+(achados[n+1]?'#':''))){u=UNID[t[3]];q=+t[2];ini=a.f+t[0].length}
 uant=u;itens.push(...montar(a.id,q,u))});
-const fora=resto.replace(/#+/g,' ').split(' ').filter(w=>w.length>2&&!/\d/.test(w)&&!SOBRA.has(w)&&!UNID[w]);if(fora.length)sobras.push(fora.join(' '))}
+const fora=resto.replace(/#+/g,' ').split(' ').filter(w=>w.length>2&&!/\d/.test(w)&&!SOBRA.has(w)&&!UNID[w]);if(fora.length&&BANCO){const r=acharDetalhe(seg,BANCO);if(r&&!r.faltou.length){const m=seg.match(/(\d[\d.]*)\s*([a-z]+)?/);itens.length=antesSeg;itens.push(...montar(idBanco(r.item),m?+m[1]:null,m&&UNID[m[2]]||null));continue}}
+if(fora.length)sobras.push(fora.join(' '))}
 return{itens,sobras}}
 function montar(id,q,u){const p=PRONTOS[id],c=COMIDAS[id],n=q??1;
 const uma=p?p.un:c.un,g=u===null||u==='un'?n*uma:n*((c&&c.med[u])||GERAL[u]||uma);
 if(!p)return[[id,Math.round(g)]];const tot=Object.values(p.partes).reduce((a,b)=>a+b,0);return Object.entries(p.partes).map(([k,v])=>[k,Math.round(g*v/tot*10)/10])}
-if(typeof module!=='undefined')module.exports={COMIDAS,interpretar};
+/* liga o banco grande (banco.js) ao leitor de frases */
+var BANCO=null;
+function idBanco(x){return'b_'+semAcento(x.n).replace(/[^a-z0-9]+/g,'_')}
+(()=>{const node=typeof module!=='undefined',busca=node?require('./busca.js'):globalThis,lista=node?require('./banco.js'):typeof BANCO_ALIMENTOS!=='undefined'?BANCO_ALIMENTOS:null;
+if(!lista)return;if(node)Object.assign(globalThis,{acharDetalhe:busca.acharDetalhe});
+lista.formas=new Set(lista.flatMap(busca.formas));BANCO=lista;busca.ligarBanco(lista,COMIDAS,APELIDOS,preparar)})();
+if(typeof module!=='undefined')module.exports={COMIDAS,APELIDOS,interpretar};
