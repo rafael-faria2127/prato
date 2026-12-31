@@ -31,7 +31,7 @@ for(const k in o.off||{})if(/^[0-6]-[0-3]$/.test(k)&&o.off[k])n.off[k]=1;for(con
 let S;try{S=limpa(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=novo()}
 let tela='compras',pick=null,busca='',filtroRef='',filtros={},limite=30,tenho={},porcoes=1,dia=(new Date().getDay()+6)%7;
 const $=s=>document.querySelector(s),money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),num=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
-const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}resumoRitmo()};
 const salva=()=>{S.t=Date.now();guarda();window.enviar&&enviar()};
 const custoR=id=>custo(S.precos,id)*S.porcao;
 const parcial=ids=>ids.some(id=>R[id].parcial);
@@ -290,3 +290,9 @@ verificado=txt(j.verificado,10).split('-').reverse().join('/');if(!$('#dlg').ope
 precosMercado();document.addEventListener('visibilitychange',()=>{if(!document.hidden)precosMercado()});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 const sc=document.createElement('script');sc.src='nuvem.js';document.body.appendChild(sc);
+
+/* resumo para o app Ritmo mostrar a dieta (mesmo endereço, mesmo aparelho) */
+function resumoRitmo(){try{
+const r=v=>Math.round(v),semana=S.semana.map((d,i)=>{const t=somaDia(d,i);return{k:r(t.k),p:r(t.p),c:r(t.cb),g:r(t.g),ref:d.map((id,sl)=>{if(!usa(i,sl))return null;const l=S.add[i+'-'+sl]?[id,'add-'+i+'-'+sl]:[id],v=l.reduce((a,x)=>nutri(x,S.porcao).map((n,j)=>a[j]+n),[0,0,0,0]);return{hora:SLOTS[sl][1],nome:R[id].n,k:r(v[0]),p:r(v[1]),c:r(v[2]),g:r(v[3])}}).filter(Boolean)}});
+localStorage.setItem('resumo-dieta',JSON.stringify({t:Date.now(),alvo:S.perfil?calcAlvo(S.perfil):null,peso:S.perfil?S.perfil.peso:0,semana}))}catch(e){}}
+setTimeout(resumoRitmo,1500);
